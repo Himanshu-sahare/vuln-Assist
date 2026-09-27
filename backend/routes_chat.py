@@ -38,6 +38,26 @@ class SendMessage(BaseModel):
     content: str
 
 
+class PublicMessage(BaseModel):
+    content: str
+    history: list[dict] = []
+
+
+@router.post("/public/message")
+async def public_message(body: PublicMessage):
+    """Unauthenticated assistant for the public landing page. Stateless - the client
+    sends the running history each time; nothing is stored server-side."""
+    content = (body.content or "").strip()[:1000]
+    if not content:
+        raise HTTPException(status_code=400, detail="Message is empty.")
+    history = [{"role": m.get("role"), "content": m.get("content")} for m in (body.history or [])[-10:]]
+    try:
+        reply = await AIProvider.chat(ASSISTANT_SYSTEM, history, content)
+    except Exception:
+        raise HTTPException(status_code=503, detail="The assistant is temporarily unavailable. Please try again.")
+    return {"reply": {"role": "assistant", "content": reply}}
+
+
 def _finding_context(finding: dict) -> str:
     a = finding.get("analysis") or {}
     return (

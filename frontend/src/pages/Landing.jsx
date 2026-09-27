@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
+import LandingChat from "@/components/LandingChat";
 
 const ease = [0.16, 1, 0.3, 1];
 const fadeUp = {
@@ -65,8 +66,8 @@ export default function Landing() {
       {/* hero */}
       <section className="relative overflow-hidden bg-grid">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-28">
-          <div className="grid lg:grid-cols-2 gap-14 items-center">
-            <div>
+          <div className="flex flex-col items-center text-center">
+            <div className="max-w-3xl">
               <motion.div variants={fadeUp} initial="hidden" animate="show"
                 className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-3 py-1 text-xs font-medium text-neutral-700 mb-7">
                 <Lock className="h-3.5 w-3.5" /> For authorized security testing only
@@ -76,11 +77,11 @@ export default function Landing() {
                 Turn Security Findings Into Professional Reports
               </motion.h1>
               <motion.p variants={fadeUp} custom={2} initial="hidden" animate="show"
-                className="mt-7 text-lg text-neutral-500 max-w-xl leading-relaxed">
+                className="mt-7 text-lg text-neutral-500 max-w-2xl mx-auto leading-relaxed">
                 Analyze your evidence, understand the vulnerability, identify missing proof, and create
                 professional security reports with AI assistance — while you stay in control.
               </motion.p>
-              <motion.div variants={fadeUp} custom={3} initial="hidden" animate="show" className="mt-9 flex flex-wrap gap-3">
+              <motion.div variants={fadeUp} custom={3} initial="hidden" animate="show" className="mt-9 flex flex-wrap gap-3 justify-center">
                 <Button asChild size="lg" className="bg-neutral-900 hover:bg-neutral-700 text-white rounded-full gap-2 h-12 px-6" data-testid="hero-cta-btn">
                   <Link to={cta}>Start analyzing <ArrowRight className="h-4 w-4" /></Link>
                 </Button>
@@ -88,13 +89,11 @@ export default function Landing() {
                   <Link to="/login">See the demo finding</Link>
                 </Button>
               </motion.div>
-              <motion.div variants={fadeUp} custom={4} initial="hidden" animate="show" className="mt-7 text-xs text-neutral-400 max-w-md">
-                AI analysis is an assistant, not an authoritative verdict on vulnerability validity, CVE status or bounty acceptance.
-              </motion.div>
             </div>
 
-            <motion.div initial={{ opacity: 0, scale: 0.95, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}>
-              <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.4)]">
+            <motion.div initial={{ opacity: 0, scale: 0.95, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}
+              className="mt-16 w-full max-w-md">
+              <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.4)] text-left">
                 <div className="flex items-center justify-between mb-5">
                   <span className="font-mono text-xs text-neutral-400">FND-2026-000123</span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-900 px-3 py-1 text-xs font-semibold text-white">
@@ -199,6 +198,8 @@ export default function Landing() {
           © 2026 VulnAssist · For authorized testing only · Not affiliated with any bug-bounty platform
         </div>
       </section>
+
+      <LandingChat />
     </div>
   );
 }

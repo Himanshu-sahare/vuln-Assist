@@ -381,7 +381,7 @@ function ReportTab({ f, reload }) {
       <div className="lg:col-span-2 space-y-6">
         <div className="flex items-start gap-3 rounded-xl border border-neutral-900 bg-neutral-900 text-white p-4">
           <ClipboardCheck className="h-5 w-5 shrink-0 mt-0.5" />
-          <p className="text-sm"><strong>AI Generated — Human Review Required.</strong> Review and edit every section before exporting or submitting.</p>
+          <p className="text-sm"><strong>Review required.</strong> Review and edit every section before exporting or submitting.</p>
         </div>
 
         <Card testid="report-editor">

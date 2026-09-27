@@ -26,13 +26,6 @@ REPORT_SYSTEM = (
     "Do not write destructive exploitation instructions. Return STRICT JSON only."
 )
 
-DISCLAIMER = (
-    "This report was generated with AI assistance and REQUIRES human review. "
-    "AI analysis is an aid, not an authoritative determination of vulnerability "
-    "validity, CVE status, or bug-bounty acceptance. The researcher is responsible "
-    "for verifying the finding. Only test systems you are authorized to test."
-)
-
 
 async def generate_report(finding: dict) -> dict:
     """Ask the AI to draft the structured report from the finding + its analysis."""
@@ -168,9 +161,6 @@ def to_markdown(finding: dict) -> str:
 
 ## References
 {refs}
-
----
-_{DISCLAIMER}_
 """
 
 
@@ -189,7 +179,6 @@ def to_json(finding: dict) -> str:
         "created_at": finding.get("created_at"),
         "analysis": finding.get("analysis"),
         "report": finding.get("report"),
-        "disclaimer": DISCLAIMER,
     }
     return json.dumps(payload, indent=2, default=str)
 
@@ -205,7 +194,6 @@ def to_pdf(finding: dict) -> bytes:
     h2 = ParagraphStyle("h2", parent=styles["Heading2"], fontSize=12, textColor=colors.HexColor("#4338ca"), spaceBefore=10)
     body = ParagraphStyle("body", parent=styles["Normal"], fontSize=9.5, leading=14, textColor=colors.HexColor("#1e293b"))
     meta = ParagraphStyle("meta", parent=styles["Normal"], fontSize=9, textColor=colors.HexColor("#64748b"))
-    disc = ParagraphStyle("disc", parent=styles["Normal"], fontSize=8, textColor=colors.HexColor("#94a3b8"), leading=11)
 
     def esc(t):
         return (str(t) if t is not None else "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -246,7 +234,5 @@ def to_pdf(finding: dict) -> bytes:
         for ref in r["references"]:
             flow.append(Paragraph(esc(ref), body))
 
-    flow += [Spacer(1, 12), HRFlowable(width="100%", color=colors.HexColor("#e2e8f0")),
-             Spacer(1, 4), Paragraph(DISCLAIMER, disc)]
     doc.build(flow)
     return buf.getvalue()
