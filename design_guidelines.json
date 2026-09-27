@@ -1,0 +1,221 @@
+{
+  "project_name": "AI Vulnerability Validation & Reporting Assistant",
+  "app_type": "hybrid_fullstack",
+  "theme": {
+    "mode": "dark",
+    "archetype": "THE PERFORMANCE & ENTERPRISE SECURITY PRO",
+    "description": "Trustworthy, authoritative, enterprise dark security SaaS design (similar to CrowdStrike, Snyk, Datadog dark mode, Linear). Explicitly avoids 1990s hacker-movie tropes and neon green overload.",
+    "colors": {
+      "background": {
+        "page": "#070A10",
+        "surface_primary": "#0D131F",
+        "surface_secondary": "#141D2F",
+        "surface_elevated": "#1B273E",
+        "glass": "rgba(13, 19, 31, 0.75)"
+      },
+      "borders": {
+        "subtle": "rgba(255, 255, 255, 0.08)",
+        "default": "#1E293B",
+        "hover": "#334155",
+        "accent_active": "rgba(99, 102, 241, 0.4)"
+      },
+      "text": {
+        "primary": "#F8FAFC",
+        "secondary": "#94A3B8",
+        "muted": "#64748B",
+        "highlight": "#38BDF8"
+      },
+      "brand_accents": {
+        "primary_indigo": "#6366F1",
+        "primary_indigo_hover": "#4F46E5",
+        "secondary_cyan": "#0EA5E9",
+        "accent_teal": "#14B8A6"
+      },
+      "vulnerability_status": {
+        "likely_vulnerability": {
+          "text": "#34D399",
+          "bg": "rgba(16, 185, 129, 0.12)",
+          "border": "rgba(16, 185, 129, 0.3)",
+          "indicator": "#10B981"
+        },
+        "insufficient_evidence": {
+          "text": "#FBBF24",
+          "bg": "rgba(245, 158, 11, 0.12)",
+          "border": "rgba(245, 158, 11, 0.3)",
+          "indicator": "#F59E0B"
+        },
+        "likely_not_vulnerability": {
+          "text": "#F87171",
+          "bg": "rgba(239, 68, 68, 0.12)",
+          "border": "rgba(239, 68, 68, 0.3)",
+          "indicator": "#EF4444"
+        }
+      },
+      "severity_levels": {
+        "critical": "#F43F5E",
+        "high": "#FB923C",
+        "medium": "#FBBF24",
+        "low": "#38BDF8",
+        "info": "#94A3B8"
+      }
+    }
+  },
+  "typography": {
+    "headings": {
+      "font_family": "'Outfit', 'Plus Jakarta Sans', sans-serif",
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-50",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-100",
+      "h3": "text-xl sm:text-2xl font-semibold text-slate-100",
+      "h4": "text-lg sm:text-xl font-medium text-slate-200"
+    },
+    "body": {
+      "font_family": "'Inter', 'Plus Jakarta Sans', sans-serif",
+      "base": "text-base leading-relaxed text-slate-300",
+      "small": "text-sm text-slate-400",
+      "xs": "text-xs font-medium text-slate-400"
+    },
+    "code_and_technical": {
+      "font_family": "'JetBrains Mono', 'Fira Code', monospace",
+      "inline": "font-mono text-xs bg-slate-900/80 px-2 py-0.5 rounded border border-slate-800 text-cyan-300",
+      "block": "font-mono text-xs bg-slate-950 p-4 rounded-lg border border-slate-800 text-slate-200 overflow-x-auto"
+    }
+  },
+  "layout_and_grid": {
+    "spacing_philosophy": "Generous Spacing System. High breathing room on sections (py-16 to py-24 for landing pages, p-6 to p-8 for dashboard cards to avoid collision).",
+    "grid_modes": {
+      "dashboard_bento": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6",
+      "landing_features": "grid grid-cols-1 md:grid-cols-3 gap-8",
+      "analysis_results": "grid grid-cols-1 lg:grid-cols-12 gap-6"
+    },
+    "containers": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "navbar": "sticky top-0 z-50 backdrop-blur-xl bg-[#070A10]/80 border-b border-slate-800/80 h-16 flex items-center justify-between px-6"
+  },
+  "key_features_and_views": [
+    {
+      "name": "Public Landing Page",
+      "headline": "Turn Security Findings Into Professional Reports",
+      "subheadline": "AI-powered vulnerability analysis, CVSS scoring, evidence validation, and instant executive report generation for security researchers.",
+      "sections": ["Hero section with live interactive demo snippet", "How It Works 4-step workflow", "Built For (Penetration Testers, Bug Hunters, Students, VAPT Teams)", "Privacy & Confidentiality Guarantee", "Interactive Vulnerability Analyzer Teaser", "CTA Footer"]
+    },
+    {
+      "name": "Dashboard",
+      "components": [
+        "6 Top Stat Cards (Total Findings, Analyzed, Likely Vulnerabilities, Insufficient Evidence, Invalid/Not Vuln, Generated Reports)",
+        "Quick 'New Finding' Primary Action Bar with Drag & Drop shortcut",
+        "Recent Findings Grid with Confidence Progress Meters, Status Badges, Target Domain tags, and quick export",
+        "CVSS Severity Distribution Breakdown chart / progress bars"
+      ]
+    },
+    {
+      "name": "New Finding Submission Flow",
+      "inputs": [
+        "Target Domain / URL Input with auto-protocol detection",
+        "Natural Language Description (supports English, Hindi, Hinglish prompt understanding)",
+        "Screenshot & Media Upload Dropzone with live thumbnail previews and annotation tagger",
+        "Video Screen-Recording Upload with playback preview and key frame timeline tags",
+        "Advanced HTTP Evidence Collapsible Section (Raw HTTP request/response, cURL string, custom headers, cookies)"
+      ]
+    },
+    {
+      "name": "AI Analysis Results View",
+      "components": [
+        "Finding Summary Card with instant verdict badge and multi-segment Confidence Score Meter (0-100%)",
+        "Vulnerability Status Badges: 'Likely Vulnerability', 'Insufficient Evidence', 'Likely Not a Vulnerability'",
+        "Supporting Evidence Highlights & Extracted Proof List",
+        "'What Do I Need to Prove This?' Missing Evidence Checklist for inconclusive findings",
+        "CWE & OWASP Top 10 Mapping Badges with deep links",
+        "CVSS v3.1 Severity Score Calculator & Breakdown (Attack Vector, Complexity, Privileges, Impact)",
+        "False Positive & Contextual Noise Analysis",
+        "Dual Explanation Tabs: 'Beginner / Plain English' & 'Technical / Security Researcher'"
+      ]
+    },
+    {
+      "name": "Professional Vulnerability Report Editor",
+      "features": [
+        "Editable Report Sections (Executive Summary, Vulnerability Details, Proof of Concept steps, Remediation)",
+        "Real-time Quality Check Score (AI review for report completeness, clarity, and proof quality)",
+        "Side-by-side Markdown & Rich Preview mode",
+        "Multi-format Export Actions: Markdown (.md), PDF simulation/download, Plain Text (.txt), JSON payload"
+      ]
+    },
+    {
+      "name": "AI Security Assistant Chat",
+      "features": [
+        "Persistent interactive chat drawer and full-page assistant view",
+        "Suggested cybersecurity prompts (e.g., 'How to turn this IDOR into high severity?', 'Write PoC script in Python', 'Explain blind SSRF payload')",
+        "Code snippet renderer with copy button",
+        "Hinglish / Natural language response toggle"
+      ]
+    },
+    {
+      "name": "Vulnerability Knowledge Base",
+      "features": [
+        "Searchable card gallery of common vulnerability categories (IDOR, XSS, SQLi, SSRF, CSRF, BAC, RCE, CORS)",
+        "CWE & OWASP classification lookup",
+        "Recommended remediation code snippets and validation checklists"
+      ]
+    },
+    {
+      "name": "My Findings List",
+      "features": [
+        "Filterable table and card grid by Status, Severity, Confidence, Domain, Date",
+        "Search bar with live filtering",
+        "Bulk selection and batch report generation"
+      ]
+    },
+    {
+      "name": "Settings & Privacy Pages",
+      "features": [
+        "Zero-log local processing guarantee toggle",
+        "LLM Privacy & Data Protection mode",
+        "Custom report branding settings (Researcher logo, author name, contact email)",
+        "API Key & Storage configuration"
+      ]
+    }
+  ],
+  "image_urls": [
+    {
+      "category": "cybersecurity_dashboard",
+      "url": "https://images.unsplash.com/photo-1751448555253-f39c06e29d82?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwxfHxjeWJlcnNlY3VyaXR5JTIwZGF0YSUyMHNlY3VyaXR5JTIwbmV0d29yayUyMGFuYWx5dGljcyUyMGRhcmslMjB0aGVtZXxlbnwwfHx8fDE3OTA1NDcxNDd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Security and privacy dashboard status interface"
+    },
+    {
+      "category": "cybersecurity_server_city",
+      "url": "https://images.unsplash.com/photo-1752742111841-f490c48aa668?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHw0fHxjeWJlcnNlY3VyaXR5JTIwc2hpZWxkJTIwc2VydmVyJTIwbmV0d29yayUyMGRhcmt8ZW58MHx8fHwxNzkwNTQ3MTU2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Futuristic server datacenter with glowing network nodes"
+    },
+    {
+      "category": "cybersecurity_shield_abstract",
+      "url": "https://images.unsplash.com/photo-1728756666032-d0b5552b6384?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwzfHxjeWJlcnNlY3VyaXR5JTIwc2hpZWxkJTIwc2VydmVyJTIwbmV0d29yayUyMGRhcmt8ZW58MHx8fHwxNzkwNTQ3MTU2fDA&ixlib=rb-4.1.0&q=85",
+      "description": "3D wireframe security shield graphic"
+    },
+    {
+      "category": "cybersecurity_code_terminal",
+      "url": "https://images.unsplash.com/photo-1714846201700-35b42d937158?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwyfHxjeWJlcnNlY3VyaXR5JTIwZGF0YSUyMHNlY3VyaXR5JTIwbmV0d29yayUyMGFuYWx5dGljcyUyMGRhcmslMjB0aGVtZXxlbnwwfHx8fDE3OTA1NDcxNDd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Data analytics and command terminal screen"
+    }
+  ],
+  "testing_and_accessibility": {
+    "data_testid_rule": "ALL interactive components, buttons, inputs, tabs, modal triggers, status badges, and export buttons MUST have a unique data-testid attribute in kebab-case format.",
+    "examples": [
+      "data-testid='nav-dashboard-link'",
+      "data-testid='nav-new-finding-btn'",
+      "data-testid='target-url-input'",
+      "data-testid='finding-description-textarea'",
+      "data-testid='screenshot-upload-dropzone'",
+      "data-testid='analyze-finding-submit-btn'",
+      "data-testid='status-badge-likely-vulnerability'",
+      "data-testid='confidence-score-meter'",
+      "data-testid='report-export-pdf-btn'",
+      "data-testid='ai-assistant-chat-input'",
+      "data-testid='knowledge-base-search-input'"
+    ]
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Dark Enterprise Security SaaS theme: deep slate/navy background #070A10, surface cards #0D131F with 1px border #1E293B. Avoid full transparent dropdowns or muddy gradients.",
+    "Never center text globally. Left-align body content, forms, and data tables.",
+    "Status badges must strictly use: Green for 'Likely Vulnerability', Amber for 'Insufficient Evidence', Red for 'Likely Not a Vulnerability'.",
+    "Include high contrast typography APCA compliant. All headings use Outfit / Plus Jakarta Sans font, code uses JetBrains Mono.",
+    "Ensure interactive elements have smooth hover transitions, clear active states, and mandatory data-testid attributes."
+  ]
+}
