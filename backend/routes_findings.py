@@ -7,7 +7,7 @@ submit feedback, plus the instant demo finding and dashboard stats.
 
 Every endpoint depends on `get_current_user`, and every DB query is scoped to
 `user_id` so a researcher can only ever touch their own findings (tenant isolation).
-Uploaded files go to Emergent object storage; MongoDB stores the reference.
+Uploaded files go to managed object storage; MongoDB stores the reference.
 """
 
 import os

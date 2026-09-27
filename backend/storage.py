@@ -1,7 +1,7 @@
 """
 storage.py
 ----------
-Thin wrapper around Emergent Object Storage so uploaded evidence survives
+Thin wrapper around managed object storage so uploaded evidence survives
 deployments (pod-local disk does not).
 
 We keep it tiny on purpose: init once, then put / get / (soft) delete by path.

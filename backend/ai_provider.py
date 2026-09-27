@@ -8,8 +8,8 @@ Why an abstraction (the spec asked for a provider-independent `AIProvider`):
   `AIProvider.analyze_images(...)` and `AIProvider.chat(...)`.
 - If we ever switch from Gemini to another model, we only change THIS file.
 
-We use Emergent's `emergentintegrations` library which routes to Gemini using the
-universal EMERGENT_LLM_KEY. Model + provider are read from environment variables.
+We use the `emergentintegrations` library which routes to Gemini using a
+universal LLM key. Model + provider are read from environment variables.
 
 Images are sent as base64 (`ImageContent`) which Gemini's vision model understands,
 so it doubles as our OCR + vision engine (extracting text, URLs, errors from
