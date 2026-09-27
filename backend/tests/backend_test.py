@@ -24,6 +24,16 @@ def admin_headers(admin_token):
 
 
 @pytest.fixture(scope="session")
+def demo_finding_id(admin_headers):
+    r = requests.post(f"{API}/findings/demo/create", headers=admin_headers)
+    assert r.status_code in (200, 201), r.text
+    data = r.json()
+    fid = data.get("finding_id") or data.get("id")
+    assert fid, f"no finding_id in {data}"
+    return fid
+
+
+@pytest.fixture(scope="session")
 def user2():
     import uuid
     email = f"TEST_user_{uuid.uuid4().hex[:8]}@example.com"
@@ -59,58 +69,41 @@ class TestFindings:
         assert r.status_code == 200
         assert "total" in r.json() or isinstance(r.json(), dict)
 
-    def test_demo_create(self, admin_headers):
-        r = requests.post(f"{API}/findings/demo/create", headers=admin_headers)
-        assert r.status_code in (200, 201), r.text
-        data = r.json()
-        assert "id" in data or "finding_id" in data
-        fid = data.get("id") or data.get("finding_id")
-        # Fetch it
+    def test_demo_create(self, admin_headers, demo_finding_id):
+        fid = demo_finding_id
         g = requests.get(f"{API}/findings/{fid}", headers=admin_headers)
-        assert g.status_code == 200
+        assert g.status_code == 200, g.text
         assert g.json().get("status") == "analyzed"
-        pytest.demo_finding_id = fid
 
     def test_list_findings(self, admin_headers):
         r = requests.get(f"{API}/findings", headers=admin_headers)
         assert r.status_code == 200
         assert isinstance(r.json(), list)
 
-    def test_tenant_isolation(self, admin_headers, user2):
-        # admin creates finding, user2 shouldn't see it
-        r = requests.get(f"{API}/findings", headers=user2["headers"])
-        assert r.status_code == 200
-        u2_list = r.json()
-        r2 = requests.get(f"{API}/findings", headers=admin_headers)
-        admin_ids = {f.get("id") or f.get("_id") for f in r2.json()}
-        u2_ids = {f.get("id") or f.get("_id") for f in u2_list}
-        assert admin_ids.isdisjoint(u2_ids), "Tenant isolation broken"
+    def test_tenant_isolation(self, admin_headers, user2, demo_finding_id):
+        # user2 shouldn't be able to GET admin's finding by id
+        r = requests.get(f"{API}/findings/{demo_finding_id}", headers=user2["headers"])
+        assert r.status_code == 404, f"expected 404, got {r.status_code}"
 
 
 # ---------- Report ----------
 class TestReport:
-    def test_generate_report(self, admin_headers):
-        fid = getattr(pytest, "demo_finding_id", None)
-        if not fid:
-            pytest.skip("no demo finding")
+    def test_generate_report(self, admin_headers, demo_finding_id):
+        fid = demo_finding_id
         r = requests.post(f"{API}/findings/{fid}/report", headers=admin_headers, timeout=120)
         assert r.status_code == 200, r.text
         assert "report" in r.json() or "title" in r.json() or isinstance(r.json(), dict)
 
-    def test_quality_check(self, admin_headers):
-        fid = getattr(pytest, "demo_finding_id", None)
-        if not fid:
-            pytest.skip("no demo finding")
+    def test_quality_check(self, admin_headers, demo_finding_id):
+        fid = demo_finding_id
         r = requests.post(f"{API}/findings/{fid}/report/quality-check", headers=admin_headers, timeout=120)
         assert r.status_code == 200
         j = r.json()
         assert "score" in j or "checklist" in j
 
     @pytest.mark.parametrize("fmt", ["md", "pdf", "txt", "json"])
-    def test_export(self, admin_headers, fmt):
-        fid = getattr(pytest, "demo_finding_id", None)
-        if not fid:
-            pytest.skip("no demo finding")
+    def test_export(self, admin_headers, demo_finding_id, fmt):
+        fid = demo_finding_id
         r = requests.get(f"{API}/findings/{fid}/report/export?format={fmt}", headers=admin_headers, timeout=60)
         assert r.status_code == 200, f"{fmt}: {r.status_code}"
         assert len(r.content) > 10
